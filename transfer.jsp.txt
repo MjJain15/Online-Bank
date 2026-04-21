@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fund Transfer</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+        .container { background: white; padding: 20px; border-radius: 8px; width: 300px; }
+        input { width: 100%; margin-bottom: 10px; }
+    </style>
+    <script>
+        function validateForm() {
+            let amount = document.forms["transferForm"]["amount"].value;
+            if (amount <= 0) {
+                alert("Amount must be greater than zero!");
+                return false;
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Transfer Funds</h2>
+        <form name="transferForm" action="TransferServlet" method="POST" onsubmit="return validateForm()">
+            From Account: <input type="text" name="fromAccount" required>
+            To Account: <input type="text" name="toAccount" required>
+            Amount: <input type="number" name="amount" required>
+            <input type="submit" value="Send Money">
+        </form>
+    </div>
+</body>
+</html>
